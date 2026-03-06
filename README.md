@@ -46,11 +46,19 @@ An agentic AI-powered customer service tool that enables CSRs to retrieve order 
 
 ```bash
 # Clone the repository
-git clone <repo-url> && cd kibo-agent
+git clone https://github.com/vinay9977/kibo-agent.git && cd kibo-agent
 
 # Start everything (provide your OpenAI API key)
 LLM_API_KEY=sk-your-key-here docker-compose up --build
 ```
+
+**Windows PowerShell:**
+```powershell
+$env:LLM_API_KEY="sk-your-key-here"
+docker-compose up --build
+```
+
+**Alternative:** Copy `.env.example` to `.env`, add your key, then run `docker-compose up --build`.
 
 The app will be available at:
 - **Frontend**: http://localhost:3000
@@ -59,18 +67,30 @@ The app will be available at:
 
 ### Run Tests
 
-**Backend:**
+**Backend (via Docker):**
+```bash
+docker run --rm -v $(pwd)/backend:/src -w /src mcr.microsoft.com/dotnet/sdk:8.0 dotnet test --verbosity normal
+```
+
+**Backend (local, requires .NET 8 SDK):**
 ```bash
 cd backend
 dotnet test --verbosity normal
 ```
 
-**Frontend:**
+**Frontend (via Docker):**
+```bash
+docker run --rm -v $(pwd)/frontend:/app -w /app node:20-alpine sh -c "npm install && npm test"
+```
+
+**Frontend (local, requires Node.js 20+):**
 ```bash
 cd frontend
 npm install
 npm test
 ```
+
+**Test Results:** 34 total tests (21 backend + 13 frontend), all passing.
 
 ## Seed Data
 
